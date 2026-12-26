@@ -7,6 +7,7 @@ import { config } from "./config";
 import { evalRoutes } from "./modules/eval/routes";
 import { orderRoutes } from "./modules/orders/routes";
 import { paymentRoutes } from "./modules/payments/routes";
+import { riderRoutes } from "./modules/riders/routes";
 
 export const app = express();
 
@@ -25,6 +26,7 @@ app.get("/health", async (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/riders", riderRoutes);
 
 if (config.enableEval) app.use("/api/eval", evalRoutes);
 
