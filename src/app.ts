@@ -5,6 +5,7 @@ import { errorHandler, notFound } from "./common/errors";
 import { authRoutes } from "./modules/auth/routes";
 import { config } from "./config";
 import { evalRoutes } from "./modules/eval/routes";
+import { trackRoutes } from "./modules/tracking/routes";
 import { orderRoutes } from "./modules/orders/routes";
 import { paymentRoutes } from "./modules/payments/routes";
 import { riderRoutes } from "./modules/riders/routes";
@@ -25,6 +26,7 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/orders", trackRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/riders", riderRoutes);
 
@@ -32,4 +34,4 @@ if (config.enableEval) app.use("/api/eval", evalRoutes);
 
 app.use((_req, _res, next) => next(notFound("Route not found")));
 
-app.use(errorHandler);   // hamesha sabse aakhir mein
+app.use(errorHandler);   

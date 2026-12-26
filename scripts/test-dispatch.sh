@@ -39,3 +39,6 @@ for P in "$R1ID $R1" "$R2ID $R2"; do set -- $P
 done
 echo "--- order (rider_id set hona chahiye)"
 curl -s $BASE/api/orders/$ORDER -H "Authorization: Bearer $CUST"; echo
+
+echo "--- track (3 second ka stream)"
+curl -s -N -m 3 "$BASE/api/orders/$ORDER/track" -H "Authorization: Bearer $CUST"
