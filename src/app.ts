@@ -3,6 +3,8 @@ import cors from "cors";
 import { pool } from "./db";
 import { errorHandler, notFound } from "./common/errors";
 import { authRoutes } from "./modules/auth/routes";
+import { config } from "./config";
+import { evalRoutes } from "./modules/eval/routes";
 
 export const app = express();
 
@@ -20,5 +22,8 @@ app.get("/health", async (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 
+if (config.enableEval) app.use("/api/eval", evalRoutes);
+
 app.use((_req, _res, next) => next(notFound("Route not found")));
+
 app.use(errorHandler);   // hamesha sabse aakhir mein
