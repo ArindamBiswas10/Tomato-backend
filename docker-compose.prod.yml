@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: tomato
+      POSTGRES_DB: tomato
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tomato"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7
+  api:
+    build: .
+    ports: ["80:3000"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+    environment: &env
+      DATABASE_URL: postgres://postgres:tomato@db:5432/tomato
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      WEBHOOK_SECRET: whsec_aiopen_r2_test
+      ENABLE_EVAL: "true"
+      PORT: "3000"
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["npx", "tsx", "src/worker.ts"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+    environment: *env
+    restart: unless-stopped
+volumes:
+  pgdata:
