@@ -5,6 +5,7 @@ import { ah } from "../../common/async";
 import { requireAuth, requireRole } from "../../common/auth";
 import { badRequest, conflict, forbidden, notFound } from "../../common/errors";
 import { checkTransition, Status } from "./state";
+import { kick } from "../dispatch/queue";
 
 export const orderRoutes = Router();
 orderRoutes.use(requireAuth);
@@ -120,6 +121,10 @@ orderRoutes.post("/:id/status", ah(async (req, res) => {
     return o;
   });
 
+  
+
   // TODO Phase 5: if (to === "READY") dispatch queue mein daalo (commit ke BAAD)
+  if (to === "READY") await kick(updated.id);
+  
   res.json(view(updated));
 }));
