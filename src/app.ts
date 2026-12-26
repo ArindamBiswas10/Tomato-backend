@@ -5,10 +5,13 @@ import { errorHandler, notFound } from "./common/errors";
 import { authRoutes } from "./modules/auth/routes";
 import { config } from "./config";
 import { evalRoutes } from "./modules/eval/routes";
+import { orderRoutes } from "./modules/orders/routes";
+import { paymentRoutes } from "./modules/payments/routes";
 
 export const app = express();
 
 app.use(cors());
+app.use("/api/payments", express.raw({ type: "*/*" }), paymentRoutes);
 app.use(express.json());
 
 
@@ -21,6 +24,7 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
 
 if (config.enableEval) app.use("/api/eval", evalRoutes);
 
