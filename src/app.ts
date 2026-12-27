@@ -15,6 +15,7 @@ import { supportRoutes } from "./modules/support/routes";
 import { rateLimit } from "./common/rateLimit";
 
 export const app = express();
+app.set("trust proxy", 1);
 
 app.use(cors());
 app.use("/api/payments", express.raw({ type: "*/*" }), paymentRoutes);

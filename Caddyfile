@@ -1,0 +1,11 @@
+13-235-191-150.sslip.io {
+	reverse_proxy api:3000 {
+		flush_interval -1
+	}
+}
+
+http://13.235.191.150 {
+	reverse_proxy api:3000 {
+		flush_interval -1
+	}
+}
