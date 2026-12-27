@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import { pool } from "./db";
 import { errorHandler, notFound } from "./common/errors";
+import swaggerUi from "swagger-ui-express";
+import { openapi } from "./docs/openapi";
 import { authRoutes } from "./modules/auth/routes";
 import { config } from "./config";
 import { evalRoutes } from "./modules/eval/routes";
@@ -16,6 +18,9 @@ export const app = express();
 app.use(cors());
 app.use("/api/payments", express.raw({ type: "*/*" }), paymentRoutes);
 app.use(express.json());
+
+app.get("/openapi.json", (_req, res) => res.json(openapi));
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi as any));
 
 
 app.get("/health", async (_req, res) => {
