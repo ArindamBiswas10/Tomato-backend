@@ -141,7 +141,7 @@ Roles: `customer`, `restaurant`, `rider`, `admin`. Signup only ever creates cust
 ### Example: place an order
 
 ```bash
-curl -X POST http://13.235.191.150/api/orders \
+curl -X POST https://13-235-191-150.sslip.io/api/orders \
   -H "Authorization: Bearer $CUSTOMER_TOKEN" \
   -H "Idempotency-Key: order-2026-12-27-001" \
   -H "Content-Type: application/json" \
@@ -157,7 +157,7 @@ Sending the same request again with the same `Idempotency-Key` returns the origi
 ### Example: stream tracking events
 
 ```bash
-curl -N "http://13.235.191.150/api/orders/$ORDER_ID/track" \
+curl -N "https://13-235-191-150.sslip.io/api/orders/$ORDER_ID/track" \
   -H "Authorization: Bearer $CUSTOMER_TOKEN"
 ```
 
@@ -168,7 +168,7 @@ Browsers using `EventSource` cannot set headers, so `?token=<jwt>` is also accep
 Enabled only when `ENABLE_EVAL=true`.
 
 ```bash
-curl -X POST http://13.235.191.150/api/eval/actors \
+curl -X POST https://13-235-191-150.sslip.io/api/eval/actors \
   -H "Content-Type: application/json" \
   -d '{"riders": 5, "restaurants": 2, "customers": 3,
        "near": {"lat": 26.9, "lng": 94.6}, "rider_capacity": 2}'
@@ -324,7 +324,7 @@ An unknown or someone else's order returns `404`, so nothing is invented. `GET /
 The scripts run against any base URL. For a deployed instance, replace the host, e.g.:
 
 ```bash
-sed 's#http://localhost:3000#http://13.235.191.150#' scripts/test-flow.sh | bash
+sed 's#http://localhost:3000#https://13-235-191-150.sslip.io#' scripts/test-flow.sh | bash
 ```
 
 | Script | What it checks |
@@ -398,7 +398,7 @@ PORT=3000
 
 Signup creates customers. For every other role use the test hook (`ENABLE_EVAL=true`):
 
-    curl -X POST http://13.235.191.150/api/eval/actors -H "Content-Type: application/json" \
+    curl -X POST https://13-235-191-150.sslip.io/api/eval/actors -H "Content-Type: application/json" \
       -d '{"riders":2,"restaurants":1,"customers":1,"near":{"lat":26.9,"lng":94.6},"rider_capacity":2}'
 
 The response contains a ready-to-use JWT for each actor. Use it as `Authorization: Bearer <token>`.
