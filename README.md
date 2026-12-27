@@ -4,8 +4,8 @@ A backend for a one-city food delivery service handling ~50,000 orders a day. Wh
 
 | | |
 |---|---|
-| **Live API** | http://13.235.191.150 |
-| **Interactive docs (OpenAPI)** | http://13.235.191.150/docs |
+| **Live API** | https://13-235-191-150.sslip.io |
+| **Interactive docs (OpenAPI)** | https://13-235-191-150.sslip.io/docs |
 | **Stack** | Node.js , TypeScript, Express, PostgreSQL 16, Redis 7, BullMQ, Docker Compose |
 
 ---
