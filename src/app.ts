@@ -12,12 +12,14 @@ import { orderRoutes } from "./modules/orders/routes";
 import { paymentRoutes } from "./modules/payments/routes";
 import { riderRoutes } from "./modules/riders/routes";
 import { supportRoutes } from "./modules/support/routes";
+import { rateLimit } from "./common/rateLimit";
 
 export const app = express();
 
 app.use(cors());
 app.use("/api/payments", express.raw({ type: "*/*" }), paymentRoutes);
 app.use(express.json());
+app.use(rateLimit);
 
 app.get("/openapi.json", (_req, res) => res.json(openapi));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi as any));
