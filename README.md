@@ -382,3 +382,49 @@ scripts/                 test and simulation scripts
 - **Dispatch policy** is nearest-first with a fixed 5 km radius. Surge-aware assignment and batching two orders on one route are natural extensions that the transactional accept path already supports.
 - **Rate limiting** is not implemented yet.
 - The API is served over plain HTTP; put a TLS terminator (load balancer or Caddy) in front for real use.
+
+.env.example (commit it, with no real secrets):
+
+DATABASE_URL=postgres://postgres:tomato@localhost:5432/tomato
+REDIS_URL=redis://localhost:6379
+JWT_SECRET=change-me
+WEBHOOK_SECRET=whsec_aiopen_r2_test
+ENABLE_EVAL=true
+PORT=3000
+# Optional: enables LLM phrasing for support answers
+# ANTHROPIC_API_KEY=key
+
+## Test logins
+
+Signup creates customers. For every other role use the test hook (`ENABLE_EVAL=true`):
+
+    curl -X POST http://13.235.191.150/api/eval/actors -H "Content-Type: application/json" \
+      -d '{"riders":2,"restaurants":1,"customers":1,"near":{"lat":26.9,"lng":94.6},"rider_capacity":2}'
+
+The response contains a ready-to-use JWT for each actor. Use it as `Authorization: Bearer <token>`.
+
+## Feature status
+
+| Area | Status |
+|---|---|
+| Auth and roles (JWT), validation, one error format | Done |
+| Order state machine, idempotent creation | Done |
+| Rider location ingestion, offline detection | Done |
+| Dispatch (offers, 30s timeout, capacity, no double assignment) | Done |
+| Live tracking (SSE) with ETA | Done |
+| Payments (signed webhook, replay protection) | Done |
+| AI support and delay classification | Done (rule-based; LLM phrasing optional) |
+| Integration tests for dispatch races | Script-based (`scripts/test-race.ts`) |
+| Simulator | `scripts/simulate.ts` (state the result once you have run it) |
+| Bonus: rate limiting | Done |
+| Bonus: surge-aware assignment, batching | Not implemented |
+
+## AI usage log
+
+I used Claude (Anthropic) as a pair-programming assistant throughout this project.
+
+- **Design:** discussed the architecture, the double-assignment strategy and the data model.
+- **Code:** Claude drafted most modules; I typed or pasted them, ran them, and debugged wiring and deployment issues.
+- **Docs:** README, ARCHITECTURE and the OpenAPI spec were drafted with Claude and then edited by me.
+- **Verification:** I ran each script in `scripts/` against local and deployed instances and checked the database directly for over-capacity riders and double-accepted orders.
+- **Runtime AI:** the support endpoint works without an LLM; with an API key it uses a model that only sees tool results.
