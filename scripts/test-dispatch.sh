@@ -42,3 +42,13 @@ curl -s $BASE/api/orders/$ORDER -H "Authorization: Bearer $CUST"; echo
 
 echo "--- track (3 second ka stream)"
 curl -s -N -m 3 "$BASE/api/orders/$ORDER/track" -H "Authorization: Bearer $CUST"
+
+echo "--- support: where"
+curl -s -X POST $BASE/api/support/ask -H "Authorization: Bearer $CUST" -H 'Content-Type: application/json' \
+  -d "{\"order_id\":\"$ORDER\",\"question\":\"Where is my order?\"}"; echo
+echo "--- support: why late"
+curl -s -X POST $BASE/api/support/ask -H "Authorization: Bearer $CUST" -H 'Content-Type: application/json' \
+  -d "{\"order_id\":\"$ORDER\",\"question\":\"Why is my order late?\"}"; echo
+echo "--- support: order jo exist nahi karta (404, kuch invent nahi)"
+curl -s -w " [HTTP %{http_code}]\n" -X POST $BASE/api/support/ask -H "Authorization: Bearer $CUST" -H 'Content-Type: application/json' \
+  -d '{"order_id":"00000000-0000-0000-0000-000000000000","question":"Where is my order?"}'

@@ -9,7 +9,7 @@ export const trackRoutes = Router();
 const SPEED_KMH = 20;
 type P = { lat: number; lng: number };
 
-function km(a: P, b: P) {
+export function km(a: P, b: P) {
   const R = 6371, rad = (x: number) => (x * Math.PI) / 180;
   const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2 +
@@ -17,7 +17,7 @@ function km(a: P, b: P) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-function etaSeconds(status: string, rider: P | null, rest: P, drop: P): number | null {
+export function etaSeconds(status: string, rider: P | null, rest: P, drop: P): number | null {
   if (!rider) return null;
   let d: number;
   if (status === "PICKED_UP") d = km(rider, drop);
@@ -89,3 +89,4 @@ trackRoutes.get(
     } catch (e) { next(e); }
   }
 );
+

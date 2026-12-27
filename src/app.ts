@@ -9,6 +9,7 @@ import { trackRoutes } from "./modules/tracking/routes";
 import { orderRoutes } from "./modules/orders/routes";
 import { paymentRoutes } from "./modules/payments/routes";
 import { riderRoutes } from "./modules/riders/routes";
+import { supportRoutes } from "./modules/support/routes";
 
 export const app = express();
 
@@ -29,6 +30,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/orders", trackRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/riders", riderRoutes);
+app.use("/api/support", supportRoutes);
 
 if (config.enableEval) app.use("/api/eval", evalRoutes);
 
