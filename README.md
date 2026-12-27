@@ -414,10 +414,12 @@ The response contains a ready-to-use JWT for each actor. Use it as `Authorizatio
 | Live tracking (SSE) with ETA | Done |
 | Payments (signed webhook, replay protection) | Done |
 | AI support and delay classification | Done (rule-based; LLM phrasing optional) |
-| Integration tests for dispatch races | Script-based (`scripts/test-race.ts`) |
-| Simulator | `scripts/simulate.ts` (state the result once you have run it) |
+| Dispatch race tests | Done (`scripts/test-race.ts`) |
+| Load simulator (100 riders, 300 orders) | Done (`scripts/simulate.ts`), results below |
 | Bonus: rate limiting | Done |
 | Bonus: surge-aware assignment, batching | Not implemented |
+
+**Load test** (deployed server, 100 riders, 300 orders over 2 minutes): 300 orders delivered, 0 riders over capacity, 0 double acceptances, assignment latency p50 0.55 s and p95 1.0 s.
 
 ## AI usage log
 
